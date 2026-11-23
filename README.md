@@ -1,10 +1,11 @@
 # Variafy plugin
 
-[Variafy](https://www.variafy.com) connects AI assistants to ad results, CRM payments and account alerts through MCP.
-It reads Meta Ads, Google Ads, Microsoft Advertising, LinkedIn Ads, Google Analytics 4 and Search Console. Meta ad changes
-(pauses, budgets, new campaigns and ads) come back as a preview with the effect on spend first and are applied only after
-you confirm them; the other platforms are read-only. Payments from Pipedrive, a Google Sheet or an uploaded file are matched
-to the ads that brought them, and connected Meta accounts are checked every 15 minutes for account, delivery and spend problems.
+[Variafy](https://www.variafy.com) connects AI assistants to Meta (Facebook and Instagram) ad accounts, CRM payments and
+account alerts through MCP. Meta ad changes (pauses, budgets, new campaigns and ads) come back as a preview with the effect on
+spend first and are applied only after you confirm them; one switch stops all changes, and the last change can be undone for 14
+days. Payments and lead stages from your CRM (Pipedrive, HubSpot, Salesforce and others), a Google Sheet or an uploaded file are
+matched to the ads that brought them, and connected Meta accounts are checked for account, delivery and spend problems. Meta
+approved the Variafy app in App Review in November 2026.
 
 This repository packages the Variafy connector as a plugin for Claude Code, Codex, Cursor and Gemini CLI.
 
@@ -16,10 +17,8 @@ The plugin brings two things:
 
 ## Access
 
-Variafy is a free beta by invitation: $0, 3 connections per platform and 300 counted changes per UTC calendar month per
-workspace. Join the waiting list at [variafy.com/waitlist](https://www.variafy.com/waitlist). While Meta app review is in
-progress, Meta access also needs a tester invitation that you accept in your Facebook account. Variafy is independent and
-not affiliated with Meta.
+Variafy is in a free beta and access is by invitation for now: join the waiting list at
+[variafy.com/waitlist](https://www.variafy.com/waitlist). Variafy is independent and not affiliated with Meta.
 
 ## Claude Code
 
@@ -45,6 +44,17 @@ Issue a token in the Variafy console under **Assistant connection** and add it t
 ```json
 { "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp", "headers": { "Authorization": "Bearer sk_live_YOUR_TOKEN" } } } }
 ```
+
+## Cline and other MCP clients
+
+Variafy is a remote MCP server; there is nothing to install or build. Add it to your client's MCP settings
+(for Cline: `cline_mcp_settings.json`) with the token from the Variafy console under **Assistant connection**:
+
+```json
+{ "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp", "headers": { "Authorization": "Bearer sk_live_YOUR_TOKEN" } } } }
+```
+
+Clients that support OAuth can use the URL alone and sign in when asked. See [llms-install.md](llms-install.md) for agent setup steps.
 
 ## Gemini CLI
 
