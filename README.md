@@ -39,7 +39,16 @@ Then type `/plugins`, open **Variafy** and choose **Install plugin**. Codex asks
 
 ## Cursor
 
-Issue a token in the Variafy console under **Assistant connection** and add it to `~/.cursor/mcp.json`:
+Sign-in uses OAuth, so the plugin needs no token. To add only the connector, put the address in `~/.cursor/mcp.json`:
+
+```json
+{ "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp" } } }
+```
+
+Then connect **variafy** in Cursor's MCP settings and sign in with your Variafy account in the browser.
+
+If OAuth sign-in is not available, issue a token in the Variafy console under **Assistant connection** and send it as a header
+instead:
 
 ```json
 { "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp", "headers": { "Authorization": "Bearer sk_live_YOUR_TOKEN" } } } }

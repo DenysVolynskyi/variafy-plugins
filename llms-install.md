@@ -8,7 +8,15 @@ Variafy is a hosted, remote MCP server. Do not clone, build or run anything loca
      The server supports dynamic client registration (`https://www.variafy.com/.well-known/oauth-authorization-server`).
    - Otherwise ask the user for a token from the Variafy console (**Assistant connection**, starts with `sk_live_`) and send it as
      the header `Authorization: Bearer <token>`.
-3. Example configuration (Cline `cline_mcp_settings.json`, Cursor `~/.cursor/mcp.json`):
+3. Example configuration.
+
+   Cursor (`~/.cursor/mcp.json`), sign-in with OAuth:
+
+```json
+{ "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp" } } }
+```
+
+   Cline (`cline_mcp_settings.json`), or any client without OAuth:
 
 ```json
 { "mcpServers": { "variafy": { "url": "https://www.variafy.com/mcp", "headers": { "Authorization": "Bearer sk_live_YOUR_TOKEN" } } } }
